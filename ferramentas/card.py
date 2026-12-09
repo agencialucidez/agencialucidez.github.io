@@ -3,7 +3,7 @@
 Uso:
   python3 ferramentas/card.py --manchete "Texto com *grifo*" --editoria "Eleições 2026 · TSE" \
       --fonte "g1 · Folha" --data "09.dez.2026" --saida img/cards/2026-12-09-slug.jpg \
-      [--foto img/foto.jpg] [--credito "Foto: Fulano/Agência Brasil"]
+      [--foto img/foto.jpg] [--foto2 img/outra.jpg] [--tom denuncia|seria|positiva] [--credito "Foto: Fulano/Agência Brasil"]
 
 Sem --foto, o topo vira um painel escuro com a marca.
 """
@@ -148,15 +148,43 @@ def headline(text, font, color, maxw, lh=1.16):
     return img, rects
 
 
-def card(manchete, editoria, fonte, data, saida, foto=None, credito=None):
+def tratar(img, tom):
+    from PIL import ImageEnhance
+    if tom == 'denuncia':
+        img = ImageEnhance.Color(img).enhance(0.55)
+        img = ImageEnhance.Contrast(img).enhance(1.25)
+        img = ImageEnhance.Brightness(img).enhance(0.82)
+    elif tom == 'seria':
+        img = ImageEnhance.Color(img).enhance(0.85)
+        img = ImageEnhance.Contrast(img).enhance(1.08)
+    elif tom == 'positiva':
+        img = ImageEnhance.Color(img).enhance(1.15)
+        img = ImageEnhance.Brightness(img).enhance(1.03)
+    return img
+
+
+def montar_foto(foto, foto2=None, tom='seria'):
+    if foto2:
+        a = ImageOps.fit(Image.open(foto).convert('RGB'), (W // 2 - 3, FOTO_H), Image.LANCZOS, centering=(0.5, 0.35))
+        b = ImageOps.fit(Image.open(foto2).convert('RGB'), (W // 2 - 3, FOTO_H), Image.LANCZOS, centering=(0.5, 0.35))
+        ph = Image.new('RGB', (W, FOTO_H), PAPEL)
+        ph.paste(a, (0, 0))
+        ph.paste(b, (W // 2 + 3, 0))
+    else:
+        ph = ImageOps.fit(Image.open(foto).convert('RGB'), (W, FOTO_H), Image.LANCZOS, centering=(0.5, 0.35))
+    return tratar(ph, tom)
+
+
+def card(manchete, editoria, fonte, data, saida, foto=None, credito=None, foto2=None, tom='seria'):
     im = Image.new('RGBA', (W, H), PAPEL + (255,))
     d = ImageDraw.Draw(im)
     if foto:
-        ph = ImageOps.fit(Image.open(foto).convert('RGB'), (W, FOTO_H), Image.LANCZOS, centering=(0.5, 0.35))
-        im.paste(ph, (0, 0))
-        shade = blank(W, 140)
-        ImageDraw.Draw(shade).rectangle([0, 0, W, 140], fill=(14, 26, 43, 120))
-        im.alpha_composite(shade.filter(ImageFilter.GaussianBlur(30)), (0, 0))
+        im.paste(montar_foto(foto, foto2, tom), (0, 0))
+        shade = blank(W, 170)
+        ds = ImageDraw.Draw(shade)
+        for yy in range(170):
+            ds.line([(0, yy), (W, yy)], fill=(14, 26, 43, int(140 * (1 - yy / 170) ** 1.6)))
+        im.alpha_composite(shade, (0, 0))
     else:
         d.rectangle([0, 0, W, FOTO_H], fill=TINTA)
         lg = logo(230, (40, 58, 84), dot=True)
@@ -205,5 +233,8 @@ if __name__ == '__main__':
         p.add_argument('--' + k, required=True)
     p.add_argument('--foto')
     p.add_argument('--credito')
+    p.add_argument('--foto2', help='segunda foto: o topo vira foto dividida ao meio')
+    p.add_argument('--tom', default='seria', choices=['denuncia', 'seria', 'positiva'],
+                   help='edição da foto: denuncia (escura, contraste alto), seria (sóbria), positiva (mais cor)')
     a = p.parse_args()
-    card(a.manchete, a.editoria, a.fonte, a.data, a.saida, a.foto, a.credito)
+    card(a.manchete, a.editoria, a.fonte, a.data, a.saida, a.foto, a.credito, a.foto2, a.tom)
