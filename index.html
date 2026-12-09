@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lucidez Notícias · Notícia com lucidez.</title>
+<meta name="description" content="O Brasil em 3 lâminas: fato, fonte e por que importa. Do Planalto aos estados.">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://agencialucidez.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lucidez Notícias">
+<meta property="og:title" content="Lucidez Notícias · Notícia com lucidez.">
+<meta property="og:description" content="O Brasil em 3 lâminas: fato, fonte e por que importa. Do Planalto aos estados.">
+<meta property="og:url" content="https://agencialucidez.github.io/">
+<meta property="og:image" content="https://agencialucidez.github.io/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<style>[hidden]:not([hidden=until-found i]){display:none!important}img{max-width:100%}body{margin:0}</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Lora:ital,wght@0,700;1,400&amp;display=swap">
+<style id="css">
+/* Layout: coluna única de jornal. Cabeçalho com a marca, matéria principal em destaque
+   (foto + manchete + lâmina escura "por que importa"), lista das demais e o método no rodapé.
+   A área de pendências só aparece para quem pode editar o portal. */
+:root {
+  --bg: #F4F1EA;        /* papel */
+  --fg: #0E1A2B;        /* tinta */
+  --muted: #5B6573;     /* grafite */
+  --line: #D9D3C7;      /* linha */
+  --luz: #F2B33D;       /* âmbar, só destaque */
+  --luz-glow: rgba(242, 179, 61, .55);
+  --on-luz: #0E1A2B;
+  --slab-bg: #0E1A2B;   /* lâmina escura */
+  --slab-fg: #F4F1EA;
+  --slab-muted: #A9B3C1;
+  --slab-line: #2A3B54;
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1A2B; --fg: #F4F1EA; --muted: #A9B3C1; --line: #2A3B54;
+    --slab-bg: #16263B; --slab-fg: #F4F1EA; --slab-muted: #A9B3C1; --slab-line: #2F425E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1A2B; --fg: #F4F1EA; --muted: #A9B3C1; --line: #2A3B54;
+  --slab-bg: #16263B; --slab-fg: #F4F1EA; --slab-muted: #A9B3C1; --slab-line: #2F425E;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--sans); font-size: 16px; line-height: 1.55;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 56px; display: flex; flex-direction: column; gap: 36px; }
+.stack { display: flex; flex-direction: column; gap: 28px; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--luz); outline-offset: 3px; }
+
+/* marca */
+.mast { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.logo { font-family: var(--serif); font-weight: 700; font-size: 2.5rem; line-height: 1; letter-spacing: -.02em; text-decoration: none; }
+.logo .i { position: relative; display: inline-block; }
+.logo .i::after {
+  content: ""; position: absolute; left: 50%; top: .13em; width: .2em; height: .2em;
+  border-radius: 50%; background: var(--luz); transform: translateX(-50%);
+  box-shadow: 0 0 .4em var(--luz-glow);
+}
+.logo.sm { font-size: 1.2rem; }
+.tagline { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 1.05rem; }
+.mast-side { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.pend-link { font-weight: 700; font-size: .85rem; text-decoration: none; border: 1px solid var(--fg); padding: 4px 10px; }
+.pend-link b { background: var(--luz); color: var(--on-luz); padding: 0 6px; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+/* etiquetas */
+.label { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.label.box { background: var(--slab-bg); color: var(--slab-fg); padding: 5px 9px; border: 1px solid var(--slab-line); }
+.meta { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.byline .logo { color: var(--fg); }
+mark { color: inherit; background: linear-gradient(transparent 58%, var(--luz-glow) 58%); padding: 0 .05em; }
+
+/* filtros */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 600 .82rem var(--sans); color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 6px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+/* matéria principal */
+.lead { display: flex; flex-direction: column; gap: 14px; }
+.lead h1, .story h1, .story h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.8rem, 6vw, 2.7rem); line-height: 1.14; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.lead h1 a { text-decoration: none; }
+.lead h1 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.more { font-weight: 600; font-size: .92rem; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 790; object-fit: cover; background: var(--line); }
+.photo-link { display: block; }
+
+/* lâmina escura */
+.slab { background: var(--slab-bg); color: var(--slab-fg); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.slab .label { color: var(--luz); }
+.fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.fig b { font-family: var(--serif); font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1; color: var(--luz); font-variant-numeric: tabular-nums; }
+.fig span { color: var(--slab-fg); font-size: 1rem; flex: 1 1 14em; min-width: 0; }
+.rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.rows li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 16px; padding-block: 12px; border-top: 1px solid var(--slab-line); }
+.rows .k { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--slab-muted); padding-top: .25em; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .rows li { grid-template-columns: minmax(0, 1fr); } }
+.sig { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding-top: 14px; border-top: 1px solid var(--slab-line); color: var(--slab-muted); font-size: .82rem; }
+.sig .logo { color: var(--slab-fg); }
+
+/* lista */
+.list h2, .method h2 { font: 700 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 4px; color: var(--muted); }
+.list ul { list-style: none; margin: 0; padding: 0; }
+.list li { padding-block: 16px; border-top: 1px solid var(--line); display: flex; align-items: flex-start; gap: 16px; }
+.list .txt { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.list li a { font-family: var(--serif); font-weight: 700; font-size: 1.3rem; line-height: 1.22; text-decoration: none; text-wrap: balance; }
+.list li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.thumb { flex: 0 0 auto; width: 112px; height: 84px; object-fit: cover; }
+.empty { color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; margin: 0; }
+
+/* página da matéria */
+.story { display: flex; flex-direction: column; gap: 20px; }
+.back { font-weight: 600; font-size: .9rem; text-decoration: none; align-self: flex-start; }
+.back:hover { text-decoration: underline; }
+.body { max-width: 65ch; display: flex; flex-direction: column; gap: 1em; font-size: 1.06rem; }
+.body p { margin: 0; }
+.sources { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; font-size: .76rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.sources a { color: var(--muted); }
+.ask { border: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ask p { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; line-height: 1.25; text-wrap: balance; }
+.ask .word { background: var(--luz); color: var(--on-luz); padding: 1px 8px; font-family: var(--sans); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { font: 700 .9rem var(--sans); padding: 10px 16px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--fg); }
+.btn:disabled { opacity: .5; cursor: default; }
+#linkbox { flex: 1 1 100%; font: .85rem var(--sans); padding: 8px; background: transparent; color: var(--fg); border: 1px solid var(--line); min-width: 0; }
+.status { font-size: .88rem; font-weight: 600; flex: 1 1 100%; min-height: 1.4em; }
+
+/* pendências */
+.pend { display: flex; flex-direction: column; gap: 22px; }
+.pend > h1 { font-family: var(--serif); font-size: 2rem; line-height: 1.1; margin: 0; }
+.pend > p { margin: 0; max-width: 60ch; }
+.card { border: 1px solid var(--fg); padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.card .kind { align-self: flex-start; background: var(--luz); color: var(--on-luz); padding: 3px 9px; }
+.warn { margin: 0; padding-left: 1.1em; font-size: .9rem; font-weight: 600; }
+.card .actions { border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* desdobramentos: a história continua sem apagar o que já foi publicado */
+.upd { border-left: 4px solid var(--luz); padding: 10px 14px; background: color-mix(in srgb, var(--luz) 12%, transparent); display: flex; flex-direction: column; gap: 4px; }
+.upd .k { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.upd a { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; line-height: 1.25; text-decoration: none; }
+.upd a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.chain { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.chain h2 { font: 700 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; margin: 0; color: var(--muted); }
+.chain ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.chain li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 14px; padding-block: 10px; border-top: 1px solid var(--line); }
+.chain li:first-child { border-top: 0; }
+.chain .when { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: .2em; }
+.chain a, .chain .here { font-family: var(--serif); font-weight: 700; line-height: 1.25; text-decoration: none; }
+.chain a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.chain .here small { display: block; font: 600 .74rem var(--sans); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+.kicker { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.kicker a { color: inherit; }
+@media (max-width: 480px) { .chain li { grid-template-columns: minmax(0, 1fr); } }
+
+/* método */
+.method { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+.method dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: 14px 28px; }
+.method dt { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+.method dd { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+.foot { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; color: var(--muted); font-size: .88rem; }
+.foot a { color: var(--fg); font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="application/json" id="materias">
+[
+ {
+  "data": "13.out.2026",
+  "destaque": "2",
+  "editoria": "Eleições 2026 · Debate",
+  "fonte": "Poder360 · Metrópoles",
+  "legenda": "debates com Lula confirmados pelo PT: Band (18) e Globo (23)",
+  "linhas": [
+   [
+    "Mudou",
+    "No 1º turno Lula faltou; agora quer \"confronto direto\", diz Edinho Silva (PT)"
+   ],
+   [
+    "Em jogo",
+    "Band: domingo, 18, às 20h. Globo: sexta, 23, depois do Jornal Nacional"
+   ],
+   [
+    "E agora",
+    "Edinho não citou o debate de 11 veículos de quinta (15), que depende dos dois"
+   ]
+  ],
+  "links": [
+   {
+    "nome": "Poder360: Lula quer confronto direto e vai aos debates, diz PT",
+    "url": "https://www.poder360.com.br/poder-eleicoes-2026/lula-quer-confronto-direto-com-flavio-e-vai-aos-debates-diz-pt/"
+   },
+   {
+    "nome": "Metrópoles: presidente do PT confirma Lula nos debates",
+    "url": "https://www.metropoles.com/brasil/presidente-do-pt-lula-quer-confronto-direto-com-flavio-e-vai-aos-debates"
+   },
+   {
+    "nome": "O Povo: calendário dos debates do 2º turno",
+    "url": "https://www.opovo.com.br/noticias/politica/eleicoes/2026/10/13/lula-e-flavio-no-2-turno-hoje-tem-debate-presidencial.html"
+   }
+  ],
+  "manchete": "Lula vai aos debates da *Band e da Globo* para enfrentar Flávio, diz o PT",
+  "pergunta": "O que você quer ver num debate entre Lula e Flávio?",
+  "publicado": "2026-10-13T21:30",
+  "slug": "lula-debates-band-globo",
+  "texto": [
+   "O presidente nacional do PT, Edinho Silva, disse nesta terça-feira (13), em entrevista à rádio CBN, que Lula vai participar dos debates do segundo turno na Band e na Globo contra Flávio Bolsonaro (PL). No primeiro turno, Lula não foi a nenhum debate. Segundo Edinho, Lula agora quer o \"confronto direto com o Flávio\" para \"mostrar ao povo brasileiro o que o Flávio representa\", segundo o Poder360.",
+   "Para o eleitor, são duas datas. O debate da Band é no domingo (18), às 20h, com transmissão também pelas TVs Cultura, Gazeta e Jovem Pan. O da Globo é na sexta (23), depois do Jornal Nacional, com mediação de César Tralli e exibição pela GloboNews e pelo g1, segundo O Povo. A Globo também fará entrevistas individuais: Lula na quinta (15) e Flávio na sexta (16).",
+   "Edinho não citou o debate organizado por um grupo de 11 veículos, entre eles CNN Brasil, SBT, Metrópoles e Terra, marcado para quinta (15). Segundo O Povo, a realização depende da confirmação dos dois candidatos.",
+   "Na mesma entrevista, Edinho reconheceu falhas no primeiro turno, \"principalmente na produção de materiais\", e disse que a campanha está \"andando muito bem\". O segundo turno é em 25 de outubro."
+  ],
+  "titulo2": "Por que importa",
+  "imagem": "img/lula-debates-band-globo.jpg",
+  "alt": "Lula, sério, em entrevista, à esquerda, e Flávio Bolsonaro na tribuna do Senado, à direita",
+  "credito": "Fotos: Ricardo Stuckert/Lula Oficial, CC BY-SA 4.0 (Lula, entrevista ao Flow Podcast, 1/10/2026) e Carlos Moura/Agência Senado (Flávio)"
+ },
+ {
+  "continua": "senado-vota-fim-escala-6x1",
+  "data": "13.out.2026",
+  "destaque": "26 dias",
+  "editoria": "Congresso · Trabalho",
+  "fonte": "Agência Senado · ABr",
+  "legenda": "de 8 horas a menos por ano quando a jornada for de 40 h",
+  "linhas": [
+   [
+    "Ter 13/10",
+    "Campanha registra o canal no TSE pela manhã; Kassio exige 48 horas de espera"
+   ],
+   [
+    "Ter 13/10",
+    "Alcolumbre diz que o governo já tem as assinaturas para o calendário especial"
+   ],
+   [
+    "Qua 14/10",
+    "Última sessão de discussão e votação da PEC; precisa de 49 votos por turno"
+   ],
+   [
+    "Qui 15/10",
+    "Pela conta da Lucidez, fim das 48 horas: o canal volta a postar"
+   ]
+  ],
+  "links": [
+   {
+    "nome": "Agência Senado: PEC do fim da 6x1 pode ser votada na quarta",
+    "url": "https://www12.senado.leg.br/noticias/materias/2026/10/13/pec-do-fim-da-6x1-pode-ser-votada-na-quarta-apos-quinta-sessao-de-discussao"
+   },
+   {
+    "nome": "Agência Brasil: Kassio autoriza reativação do canal",
+    "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-10/tse-kassio-autoriza-reativacao-do-canal-exercito-do-lula"
+   },
+   {
+    "nome": "CNN Brasil: Nunes Marques autoriza retomada do canal",
+    "url": "https://www.cnnbrasil.com.br/eleicoes/nunes-marques-autoriza-retomada-de-canal-exercito-do-lula-no-whatsapp/"
+   },
+   {
+    "nome": "CNN Brasil: Senado retoma debate sobre o fim da 6x1",
+    "url": "https://www.cnnbrasil.com.br/politica/senado-retoma-hoje-debate-sobre-o-fim-da-escala-6-x-1/"
+   }
+  ],
+  "manchete": "Senado vota o *fim da 6x1* na quarta; Exército do Lula só volta na quinta",
+  "pergunta": "O que muda na sua semana se a escala 6x1 acabar?",
+  "publicado": "2026-10-13T20:30",
+  "slug": "6x1-quarta-exercito-do-lula-quinta",
+  "texto": [
+   "O Senado faz nesta quarta-feira (14) a quinta e última sessão de discussão da PEC que acaba com a escala 6x1 e pode votar o texto no mesmo dia. Segundo a Agência Senado, o presidente da Casa, Davi Alcolumbre, disse nesta terça (13) que a base do governo já tem as assinaturas para o calendário especial, que permite votar os dois turnos de uma vez; o requerimento será votado depois da quinta sessão. São necessários 49 votos em cada turno.",
+   "Para quem trabalha 6x1, a PEC reduz a jornada máxima de 44 para 40 horas semanais, sem corte de salário, com dois dias de descanso por semana. A redução é gradual: primeiro 42 horas e, um ano depois, 40. Quando chegar a 40 horas, quem trabalha 44 terá 4 horas a menos por semana, cerca de 26 dias de 8 horas por ano (cálculo: Lucidez). O relator, Omar Aziz (PSD-AM), rejeitou as 36 emendas apresentadas.",
+   "A votação deve acontecer com o canal de WhatsApp pró-Lula \"Exército do Lula\" ainda parado. O canal, criado pelo deputado André Janones (Rede-MG) e com 4,3 milhões de inscritos, foi registrado na Justiça Eleitoral na manhã desta terça, segundo a Agência Brasil. O presidente do TSE, Kassio Nunes Marques, autorizou a retomada só depois de 48 horas contadas da comunicação do registro, segundo a CNN Brasil. Pela conta da Lucidez, o prazo termina na quinta (15), um dia depois da votação. Janones acusa a Justiça Eleitoral de censura.",
+   "Até o fim do prazo, o canal não pode publicar nem receber novos seguidores. Depois, o WhatsApp deve restabelecer as duas funções, e o canal segue sob supervisão da área técnica do TSE. A Meta tem 24 horas para se manifestar sobre os documentos apresentados pela campanha de Flávio Bolsonaro (PL)."
+  ],
+  "titulo2": "Linha do tempo",
+  "imagem": "img/6x1-quarta-exercito-do-lula-quinta.jpg",
+  "alt": "Plenário do Senado durante a sessão de 13 de outubro que discutiu a PEC do fim da escala 6x1",
+  "credito": "Foto: Jonas Pereira/Agência Senado"
+ },
+ {
+  "data": "13.out.2026",
+  "destaque": "2",
+  "editoria": "Eleições 2026 · Redes",
+  "fonte": "Metrópoles",
+  "legenda": "pedidos de apuração: um no MP de Minas e outro no MPF",
+  "linhas": [
+   [
+    "Mudou",
+    "Vídeo virou alvo de pedidos ao MP de Minas (12/10) e ao MPF (13/10)"
+   ],
+   [
+    "Em jogo",
+    "Como o vídeo foi produzido e se houve violação do ECA"
+   ],
+   [
+    "E agora",
+    "Nikolas não respondeu à imprensa; acionar o MP não significa investigação aberta"
+   ]
+  ],
+  "links": [
+   {
+    "nome": "Metrópoles: pedido ao MPF",
+    "url": "https://www.metropoles.com/brasil/pedro-rousseff-denuncia-nikolas-por-video-de-criancas-em-discurso-anti-lula"
+   },
+   {
+    "nome": "Metrópoles: pedido ao MP de Minas",
+    "url": "https://www.metropoles.com/minas-gerais/duda-salabert-aciona-mp-apos-nikolas-usar-criancas-em-video-politico"
+   },
+   {
+    "nome": "Jornal de Brasília: pedido ao MP de Minas",
+    "url": "https://jornaldebrasilia.com.br/noticias/politica-e-poder/duda-salabert-denuncia-nikolas-ferreira-ao-mp-por-video-com-criancas/"
+   }
+  ],
+  "manchete": "Vídeo de Nikolas com *crianças contra Lula* vira alvo de pedidos ao MP e ao MPF",
+  "pergunta": "O que você acha de crianças em vídeos de campanha?",
+  "publicado": "2026-10-13T20:03",
+  "slug": "nikolas-video-criancas-mp-mpf",
+  "texto": [
+   "O deputado Nikolas Ferreira (PL-MG) é alvo de dois pedidos de apuração por causa de um vídeo publicado no Dia das Crianças. No vídeo, de dois minutos, crianças criticam o presidente Lula e pedem que eleitores não votem no PT, segundo o Metrópoles.",
+   "O primeiro pedido foi feito na segunda-feira (12) ao Ministério Público de Minas Gerais, para apurar as condições de produção e divulgação do vídeo: se havia necessidade de autorização judicial, se as regras para a participação de crianças foram cumpridas e se houve violação do Estatuto da Criança e do Adolescente (ECA). O segundo foi apresentado nesta terça-feira (13) ao Ministério Público Federal. Acionar o MP não significa que haja investigação aberta.",
+   "A assessoria de Nikolas não respondeu aos pedidos do Metrópoles. Nas redes, o deputado criticou a repercussão."
+  ],
+  "titulo2": "Por que importa",
+  "imagem": "img/nikolas-video-criancas-mp-mpf.jpg",
+  "alt": "Nikolas Ferreira discursa no plenário da Câmara, ao lado da marca do Ministério Público Federal",
+  "credito": "Foto: Bruno Spada/Câmara dos Deputados, CC BY"
+ },
+ {
+  "data": "13.out.2026",
+  "destaque": "17 × 10",
+  "editoria": "Eleições 2026 · MDB",
+  "fonte": "Metrópoles · CNN Brasil",
+  "legenda": "diretórios do MDB com Flávio e com Lula, diz o Metrópoles",
+  "linhas": [
+   [
+    "Mudou",
+    "Baleia Rossi oficializou o apoio de 17 dos 27 diretórios estaduais a Flávio"
+   ],
+   [
+    "Em jogo",
+    "Dez diretórios do Norte e do Nordeste ficam com Lula, em nota conjunta"
+   ],
+   [
+    "E agora",
+    "O MDB não fecha questão; cada diretório faz campanha para quem apoia"
+   ]
+  ],
+  "links": [
+   {
+    "nome": "Metrópoles: MDB dá apoio majoritário a Flávio",
+    "url": "https://www.metropoles.com/sao-paulo/mdb-sela-apoio-a-flavio-bolsonaro-no-segundo-turno-da-eleicao"
+   },
+   {
+    "nome": "CNN Brasil: MDB em dez estados declara apoio a Lula",
+    "url": "https://www.cnnbrasil.com.br/eleicoes/mdb-em-dez-estados-do-norte-e-nordeste-declaram-apoio-a-reeleicao-de-lula/"
+   },
+   {
+    "nome": "Metrópoles: 10 diretórios do MDB declaram apoio a Lula",
+    "url": "https://www.metropoles.com/brasil/em-dia-de-anuncio-pro-flavio-10-diretorios-do-mdb-declaram-apoio-a-lula"
+   },
+   {
+    "nome": "Metrópoles: Nunes defende redução da maioridade penal",
+    "url": "https://www.metropoles.com/sao-paulo/nunes-defende-reducao-da-maioridade-penal-em-ato-do-mdb-com-flavio"
+   },
+   {
+    "nome": "Poder360: os apoios de Flávio",
+    "url": "https://www.poder360.com.br/poder-eleicoes-2026/17-diretorios-do-mdb-fecham-apoio-a-flavio-bolsonaro/"
+   }
+  ],
+  "manchete": "MDB sela apoio a Flávio com *17 de 27 diretórios* e 10 ficam com Lula no 2º turno",
+  "pergunta": "Como o apoio dos partidos pesa na sua escolha de voto?",
+  "publicado": "2026-10-13T19:42",
+  "slug": "mdb-sela-apoio-flavio-17-diretorios",
+  "texto": [
+   "O MDB oficializou nesta terça-feira (13), em São Paulo, o apoio a Flávio Bolsonaro (PL) no segundo turno. O presidente nacional do partido, Baleia Rossi, se apresentou como porta-voz de 17 dos 27 diretórios estaduais. O anúncio foi feito no escritório de campanha do governador Tarcísio de Freitas (Republicanos), com a presença de Flávio, do prefeito Ricardo Nunes e dos senadores eleitos André do Prado e Guilherme Derrite, segundo o Metrópoles.",
+   "O partido saiu dividido. Horas antes do ato, 10 diretórios divulgaram uma nota conjunta de apoio a Lula (PT): Amazonas, Alagoas, Bahia, Ceará, Maranhão, Pará, Pernambuco, Piauí, Paraíba e Rondônia, todos do Norte e do Nordeste, segundo a CNN Brasil e o Metrópoles. A nota diz que interromper o ciclo agora seria \"deixar obras pela metade, recursos parados e o povo esperando\". Os senadores Eduardo Braga, Marcelo Castro e Veneziano Vital do Rêgo e o ex-governador Helder Barbalho estão no grupo pró-Lula. Segundo a CNN, o partido não fechou questão.",
+   "No discurso, Baleia citou como bandeiras a responsabilidade fiscal, o agronegócio, o fortalecimento de estados e municípios, a segurança pública com uso de tecnologia e a \"pacificação nacional\" com defesa da democracia. No mesmo ato, Ricardo Nunes defendeu a redução da maioridade penal para 16 anos, segundo o Metrópoles.",
+   "Com o MDB, Flávio soma o apoio de União Brasil, Republicanos, Progressistas, Novo e Podemos, segundo o Poder360. O PSD ficou neutro. O segundo turno é em 25 de outubro."
+  ],
+  "titulo2": "Por que importa",
+  "imagem": "img/mdb-sela-apoio-flavio-17-diretorios.jpg",
+  "alt": "Baleia Rossi, à esquerda, e Helder Barbalho, à direita, ambos sérios, em sessões na Câmara dos Deputados",
+  "credito": "Fotos: Kayo Magalhães (Baleia Rossi) e Vinicius Loures (Helder Barbalho)/Câmara dos Deputados, CC BY"
+ },
+ {
+  "slug": "kassio-volta-a-travar-exercito-do-lula",
+  "continua": "exercito-lula-4-milhoes",
+  "publicado": "2026-10-13T11:20",
+  "imagem": "img/kassio-volta-a-travar-canal.jpg",
+  "alt": "À esquerda, Lula e André Janones sorriem de mãos dadas; à direita, o ministro Kassio Nunes Marques",
+  "credito": "Fotos: Reprodução",
+  "manchete": "Kassio *volta a travar* o Exército do Lula e exige registro no TSE para reabrir",
+  "editoria": "Eleições 2026 · TSE",
+  "fonte": "Metrópoles · Jovem Pan · O Tempo · InfoMoney",
+  "data": "13.out.2026",
+  "titulo2": "Linha do tempo",
+  "destaque": "4,1 mi",
+  "legenda": "de seguidores, agora sem novos posts e sem novas adesões",
+  "linhas": [
+   [
+    "Dom 11/10",
+    "A pedido de Flávio, Kassio suspende o canal; horas depois, o corregedor o libera"
+   ],
+   [
+    "Seg 12/10",
+    "Área técnica do TSE não acha as fake news citadas, mas vê ação coordenada"
+   ],
+   [
+    "Ter 13/10",
+    "Kassio trava posts e novos seguidores até o canal ser registrado no TSE"
+   ],
+   [
+    "E agora",
+    "Registro e mais 48h para voltar; punição pode atingir Janones, coligação e Lula"
+   ]
+  ],
+  "texto": [
+   "O presidente do TSE, Kassio Nunes Marques, voltou a travar nesta terça-feira (13) o canal de WhatsApp \"Exército do Lula\", criado pelo deputado André Janones (Rede-MG). Pela decisão, o canal, que tem cerca de 4,1 milhões de seguidores segundo o Metrópoles, não pode publicar nem receber novos seguidores até ser regularizado. O pedido partiu da campanha de Flávio Bolsonaro (PL). É a segunda vez em três dias que o ministro tira o canal do ar.",
+   "O argumento agora é outro. Segundo o Metrópoles e a Jovem Pan, Kassio entendeu que o canal vinha sendo usado na propaganda da chapa de Lula sem ter o endereço informado à Justiça Eleitoral, e que essa falta basta para impedir o uso, independentemente do conteúdo das mensagens. Para voltar, o endereço precisa constar do registro da candidatura ou da coligação, e o canal só pode ser usado 48 horas depois dessa comunicação. Depois disso, fica proibido republicar conteúdos iguais ou parecidos com os que o TSE já mandou retirar e orientar seguidores a migrar para canais alternativos.",
+   "A decisão também mira quem responde pelo canal. Segundo a Jovem Pan, uma eventual punição por uso irregular, a ser analisada em processos próprios, pode alcançar o administrador, a coligação e os candidatos responsáveis por informar os endereços; o InfoMoney e O Tempo registram que Lula pode ser responsabilizado. A Meta terá de acompanhar de forma preventiva canais públicos de grande alcance indicados pelas duas campanhas, inclusive os ligados a Flávio, e informar ao TSE em 24 horas o que fez.",
+   "No mesmo texto, segundo o Metrópoles, Kassio afirma que os dados da área técnica não permitem concluir que o canal seja uma estrutura dedicada à desinformação. Na segunda (12), os técnicos não encontraram as notícias falsas apontadas pela campanha de Flávio, mas a análise cobriu só as mensagens de 2 a 11 de outubro, e parte das publicações de setembro tinha sido apagada. Eles registraram sinais de ação coordenada para ampliar o alcance dos conteúdos. O caso segue também na corregedoria, com o ministro Ricardo Villas Bôas Cueva, que havia liberado o canal no domingo, e ainda deve ir ao plenário."
+  ],
+  "links": [
+   {
+    "nome": "Metrópoles: Kassio suspende novos posts e manda Meta monitorar",
+    "url": "https://www.metropoles.com/colunas/manoela-alcantara/exercito-de-lula-kassio-suspende-novos-posts-e-manda-meta-monitorar"
+   },
+   {
+    "nome": "Jovem Pan: Nunes Marques manda canal ser registrado no TSE",
+    "url": "https://jovempan.com.br/politica/apos-canal-ser-retomado-nunes-marques-manda-exercito-de-lula-ser-registrado-no-tse/"
+   },
+   {
+    "nome": "O Tempo: Nunes Marques volta a suspender o canal",
+    "url": "https://www.otempo.com.br/eleicoes/2026/presidentes/2026/10/13/nunes-marques-volta-a-suspender-exercito-do-lula-e-condiciona-retomada-a-registro-no-tse"
+   },
+   {
+    "nome": "InfoMoney: Nunes Marques impõe novas condições",
+    "url": "https://www.infomoney.com.br/politica/nunes-marques-impoe-novas-condicoes-para-reativar-canal-de-janones-em-apoio-a-lula/"
+   }
+  ],
+  "pergunta": "Como você acompanha a campanha pelo WhatsApp?"
+ },
+ {
+  "slug": "juliette-fura-a-bolha-flavio-marcal-janones",
+  "publicado": "2026-10-13T10:15",
+  "imagem": "img/juliette-fura-a-bolha.jpg",
+  "alt": "À esquerda, a cantora Juliette Freire, de blusa azul; à direita, André Janones falando ao ar livre",
+  "credito": "Fotos: Reprodução",
+  "manchete": "Flávio e Marçal ignoram lição de Janones; Juliette *fura a bolha e agradece*",
+  "editoria": "Eleições 2026 · Redes",
+  "fonte": "Metrópoles (coluna de Matheus Leitão)",
+  "data": "13.out.2026",
+  "titulo2": "A lição de Janones",
+  "destaque": "104 mil",
+  "legenda": "curtidas no comentário de Flávio no vídeo de Juliette",
+  "linhas": [
+   [
+    "A lição",
+    "Em live, Janones pediu à militância que não comente em posts de adversários"
+   ],
+   [
+    "Por quê",
+    "Algoritmo lê comentário e resposta como relevância, seja apoio ou rejeição"
+   ],
+   [
+    "Vitrine",
+    "Quando conta grande comenta, o post aparece em destaque para os seguidores dela"
+   ],
+   [
+    "O oposto",
+    "Flávio e Marçal comentaram e levaram o vídeo de Juliette à bolha bolsonarista"
+   ]
+  ],
+  "texto": [
+   "O deputado André Janones (Rede-MG) pediu à militância, nesta segunda-feira (12), que não comente em publicações de adversários. No mesmo dia, o candidato Flávio Bolsonaro (PL) e o ex-coach Pablo Marçal fizeram o contrário: comentaram no vídeo em que a cantora Juliette Freire questiona a ligação de Flávio com o bispo JB Carvalho, que o batizou. O encontro das duas cenas, no feriado de Nossa Senhora Aparecida, foi apontado pela coluna de Matheus Leitão, no Metrópoles.",
+   "Flávio escreveu \"Quem é 22 curte!\" e acusou o vídeo de usar a santa para fins eleitorais e de espalhar notícia falsa. Até a noite de segunda, o comentário dele somava cerca de 104 mil curtidas e mais de 6.100 respostas. Marçal deixou só emojis com o número do PL e a letra M, que tinham 57 mil curtidas e mais de 1.400 respostas. No alto da seção de comentários aparecem mensagens fixadas de apoio a Juliette, entre elas a da deputada Erika Hilton.",
+   "A recomendação de Janones se apoia no funcionamento dos algoritmos. O Instagram e outras plataformas contam comentários e respostas como sinal de relevância, sem separar quem apoia de quem critica. Uma discussão com milhares de réplicas prende as pessoas por mais tempo na publicação, e a plataforma passa a mostrá-la a mais gente. Há ainda um efeito vitrine: quando uma conta grande comenta, os seguidores dela tendem a ver o post em destaque, muitas vezes com o comentário à vista.",
+   "Na prática, Flávio e Marçal levaram o vídeo de Juliette a um público bolsonarista que dificilmente chegaria a ele sozinho. É o que se chama de furar a bolha, e é por isso que a coluna diz que Juliette tem a agradecer. O pedido de Janones, feito em live com a escritora Tati Bernardi, foi genérico e não citou o vídeo da cantora."
+  ],
+  "links": [
+   {
+    "nome": "Metrópoles (coluna de Matheus Leitão): Juliette agradece; Flávio e Marçal ignoram lição de Janones",
+    "url": "https://www.metropoles.com/colunas/matheus-leitao/juliette-agradece-flavio-bolsonaro-e-marcal-ignoram-licao-de-janones"
+   }
+  ],
+  "pergunta": "Como você reage a posts de quem pensa diferente?"
+ },
+ {
+  "slug": "exercito-lula-4-milhoes",
+  "continua": "tecnicos-tse-canal-janones-sem-fake-news",
+  "publicado": "2026-10-12T20:38",
+  "imagem": "img/exercito-lula-4-milhoes.jpg",
+  "alt": "No alto, tela do canal Exército do Lula no WhatsApp com o contador em 4.000.251 seguidores; embaixo, Janones sorri e mostra o celular a Lula",
+  "credito": "Fotos: Reprodução/WhatsApp (contador do canal na noite de 12/10/2026) (no alto); foto de Lula e Janones (embaixo) com crédito a confirmar",
+  "manchete": "Exército do Lula vai de 50 mil a *4 milhões* e cresce *80 vezes* em 8 dias",
+  "editoria": "Eleições 2026 · Redes",
+  "fonte": "WhatsApp · Metrópoles · Correio Braziliense",
+  "data": "12.out.2026",
+  "titulo2": "Linha do tempo",
+  "destaque": "80 vezes",
+  "legenda": "foi o crescimento do canal de Janones de 4/10 a 12/10",
+  "linhas": [
+   [
+    "Até 4/10",
+    "Canal pessoal de Janones tinha cerca de 50 mil seguidores, diz o Correio"
+   ],
+   [
+    "Ter 6/10",
+    "Rebatizado de Exército do Lula, o canal passa de 1 milhão de seguidores"
+   ],
+   [
+    "Dom 11/10",
+    "TSE suspende e libera o canal no mesmo dia; ele chega a 3,4 milhões"
+   ],
+   [
+    "Seg 12/10",
+    "3,7 mi às 11h30 (Metrópoles); à noite, o contador do canal marca 4.000.251"
+   ]
+  ],
+  "texto": [
+   "O canal de WhatsApp \"Exército do Lula\", criado pelo deputado André Janones (Rede-MG), passou de 4 milhões de seguidores na noite desta segunda-feira (12). O contador do próprio canal, verificado pela Lucidez, marcava 4.000.251 seguidores. Às 11h30, eram 3,7 milhões, segundo levantamento do Metrópoles.",
+   "Em oito dias, o canal cresceu cerca de 80 vezes. Criado em abril como canal pessoal de Janones, ele tinha cerca de 50 mil seguidores antes do primeiro turno, segundo o Correio Braziliense. Rebatizado de \"Exército do Lula\" depois da votação, passou de 1 milhão na terça (6), de 2 milhões na quarta (7) e de 3 milhões na sexta (9). No domingo (11), dia em que foi suspenso e liberado pelo TSE, chegou a 3,4 milhões. Em vídeo, Janones atribuiu a nova alta à tentativa de derrubar o canal: \"O canal explodiu\", disse, e agradeceu a Flávio Bolsonaro, segundo o Metrópoles.",
+   "A direita tem um canal próprio. O deputado Nikolas Ferreira (PL-MG) lançou na quinta (8) a \"Tropa do Flávio\", que tinha 1,4 milhão de seguidores às 11h30 desta segunda, segundo o Metrópoles. Antes, segundo o SBT News, integrantes da comunicação do PL e influenciadores de direita tinham feito denúncias em massa para tentar derrubar o canal de Janones.",
+   "O canal segue no ar por decisão do corregedor-geral da Justiça Eleitoral, Ricardo Villas Bôas Cueva, e o caso vai ao plenário do TSE. A área técnica do tribunal não encontrou as notícias falsas apontadas pela campanha de Flávio, mas a análise cobriu só as mensagens de 2 a 11 de outubro. As falas citadas são de setembro, parte delas foi apagada, e os técnicos dizem não poder aferir se houve notícia falsa. Eles também registraram sinais de ação coordenada para ampliar o alcance dos conteúdos."
+  ],
+  "links": [
+   {
+    "nome": "Metrópoles: canal bate 3,7 milhões e Janones agradece Flávio",
+    "url": "https://www.metropoles.com/minas-gerais/canal-bate-37-milhoes-e-janones-agradece-flavio-apos-decisao-do-tse"
+   },
+   {
+    "nome": "Correio Braziliense: canal de Janones atinge 3 milhões",
+    "url": "https://www.correiobraziliense.com.br/politica/2026/10/7517971-canal-de-janones-atinge-3-milhoes-de-seguidores-e-inicia-campanha-digital.html"
+   },
+   {
+    "nome": "Metrópoles: canal é suspenso com 3,4 milhões",
+    "url": "https://www.metropoles.com/minas-gerais/canal-de-janones-e-suspenso-com-34-milhoes-tropa-do-flavio-tem-13-milhao"
+   },
+   {
+    "nome": "SBT News: PL mobiliza influenciadores contra o canal",
+    "url": "https://sbtnews.sbt.com.br/noticia/eleicoes/pl-mobiliza-influenciadores-para-derrubar-exercito-do-lula"
+   }
+  ],
+  "pergunta": "O que você acha dos canais de campanha no WhatsApp?"
+ },
+ {
+  "slug": "lula-pacote-mei-simples-decretos",
+  "publicado": "2026-10-12T17:50",
+  "manchete": "Lula assina na terça pacote para *MEI e Simples* com crédito e *alívio de dívidas*",
+  "editoria": "Economia · Bolso",
+  "fonte": "CNN Brasil · Poder360",
+  "data": "12.out.2026",
+  "titulo2": "Por que importa",
+  "destaque": "R$ 6.750",
+  "legenda": "teto mensal do MEI: cerca de 4 salários mínimos",
+  "linhas": [
+   [
+    "Mudou",
+    "Na terça, Lula assina decretos de crédito e alívio de dívidas para MEI e Simples"
+   ],
+   [
+    "Em jogo",
+    "O teto do MEI segue em R$ 81 mil por ano; o país tem 18 milhões de MEIs"
+   ],
+   [
+    "E agora",
+    "Projeto do teto de R$ 130 mil travou na Câmara; relator fala em voto pós-eleição"
+   ]
+  ],
+  "texto": [
+   "O presidente Lula (PT) deve assinar na terça-feira (13) um pacote de medidas para microempreendedores individuais (MEIs) e empresas do Simples Nacional. Segundo a CNN Brasil, o pacote reúne decretos e um projeto de lei complementar com novas linhas de crédito e medidas para reduzir dívidas de pequenos empreendedores. Os detalhes ainda estavam sendo fechados nesta segunda (12). Valores, juros e regras de acesso não foram divulgados.",
+   "Hoje, só pode ser MEI quem fatura até R$ 81 mil por ano, um limite congelado há mais de dez anos, segundo o Poder360. Isso dá R$ 6.750 por mês, cerca de quatro salários mínimos (R$ 1.621 em 2026). O Brasil tem cerca de 18 milhões de MEIs. O quanto o pacote vai aliviar o bolso de cada um só vai dar para saber quando os decretos forem publicados.",
+   "O teto do MEI também está em discussão no Congresso. Um projeto que sobe o limite para R$ 130 mil por ano e permite contratar até dois empregados já foi aprovado pelo Senado, mas está parado numa comissão especial da Câmara. O relator, deputado Jorge Goetten (Republicanos-SC), indicou que a votação deve ficar para depois das eleições. O governo enviou um projeto próprio ao Congresso, com teto de R$ 110 mil em 2027 e de R$ 140 mil em 2028, segundo a CNN.",
+   "Qualquer aumento do teto reduz a arrecadação. Em junho, as estimativas de renúncia citadas pelo Poder360 iam de R$ 22,7 bilhões a R$ 50 bilhões por ano, e a equipe econômica resistia à mudança. Na mesma terça, Lula também deve assinar atos sobre os mercados de jogos eletrônicos e de telemarketing. O anúncio acontece a menos de duas semanas do segundo turno, marcado para 25 de outubro."
+  ],
+  "links": [
+   {
+    "nome": "CNN Brasil: Lula lançará crédito e medidas contra dívidas de empreendedores",
+    "url": "https://www.cnnbrasil.com.br/politica/lula-lancara-credito-e-medidas-contra-dividas-de-empreendedores/"
+   },
+   {
+    "nome": "CNN Brasil: Lula planeja pacote de medidas para MEIs",
+    "url": "https://www.cnnbrasil.com.br/eleicoes/a-14-dias-do-2o-turno-lula-planeja-anuncio-de-pacote-de-medidas-para-meis/"
+   },
+   {
+    "nome": "Poder360: governo estuda elevar o teto do MEI",
+    "url": "https://www.poder360.com.br/poder-governo/governo-lula-estuda-elevar-teto-do-mei-para-ate-r-130-mil/"
+   }
+  ],
+  "pergunta": "Você ou alguém da sua família é MEI?",
+  "palavra": "Sou MEI"
+ },
+ {
+  "slug": "vorcaro-depoe-pf-brb-quinta",
+  "continua": "pf-ibaneis-vorcaro-suica-master",
+  "publicado": "2026-10-12T17:51",
+  "manchete": "Vorcaro depõe na quinta sobre *fraude de R$ 12 bi* no BRB apontada pela PF",
+  "editoria": "Banco Master · DF",
+  "fonte": "CNN Brasil",
+  "data": "12.out.2026",
+  "titulo2": "Por que importa",
+  "destaque": "569 mil",
+  "legenda": "anos de mínimo, com 13º, para somar a fraude que a PF aponta",
+  "linhas": [
+   [
+    "Mudou",
+    "Vorcaro depõe à PF na quinta (15), por vídeo, sobre a venda do Master ao BRB"
+   ],
+   [
+    "Em jogo",
+    "A PF aponta fraude de R$ 12 bi no BRB, banco do DF, e propina de R$ 150 mi"
+   ],
+   [
+    "E agora",
+    "Defesa adiou 2 vezes, sem acesso aos autos; depois, PF ouve o ex-chefe do BRB"
+   ]
+  ],
+  "texto": [
+   "Daniel Vorcaro, ex-controlador do Banco Master, vai prestar um novo depoimento à Polícia Federal na quinta-feira (15), por videoconferência, sobre a negociação de compra e venda do Master pelo BRB, o banco público de Brasília. A informação é da CNN Brasil. O depoimento já tinha sido adiado duas vezes.",
+   "Segundo a CNN, a PF aponta fraude de R$ 12 bilhões na compra de carteiras de crédito do Master (as \"cartas podres\") e pagamento de propina em seis imóveis de luxo em Brasília e São Paulo, de Vorcaro para Paulo Henrique Costa, então presidente do BRB. Mensagens do celular de Vorcaro indicam uma contrapartida total de R$ 150 milhões. Para ter uma ideia do tamanho: quem ganha um salário mínimo (R$ 1.621 em 2026) levaria cerca de 569 mil anos, contando o 13º, para juntar R$ 12 bilhões. Só a propina citada equivale a cerca de 7,1 mil anos de salário mínimo. O BRB pertence ao governo do DF, e, como a Lucidez mostrou no capítulo anterior, o GDF foi autorizado a tomar até R$ 6,6 bilhões emprestados para cobrir parte das perdas do banco, com o orçamento distrital como garantia.",
+   "A defesa de Vorcaro pediu os adiamentos alegando que não tinha acesso aos autos e não conseguia preparar o cliente. Depois de Vorcaro, a PF deve ouvir Paulo Henrique Costa, ainda sem data. Costa está afastado da presidência do BRB há quase um ano. Vorcaro foi preso em novembro de 2025, solto 12 dias depois e voltou a ter a prisão preventiva decretada em março de 2026; ele está na Papudinha, em Brasília. As conclusões da PF fazem parte da investigação e não são decisão judicial.",
+   "O caso Master também chega ao STF nesta semana. Na terça (13), o diretor-geral da PF, Andrei Rodrigues, deve entregar ao presidente da Corte, Edson Fachin, informações do celular de Vorcaro que citam ministros do tribunal, segundo a CNN e o SBT News. Segundo o SBT News, ao menos seis dos dez ministros aparecem no material, de forma direta ou indireta. Todos negam irregularidades, e ser citado não significa ser investigado."
+  ],
+  "links": [
+   {
+    "nome": "CNN Brasil: Vorcaro depõe à PF sobre BRB na quinta (15)",
+    "url": "https://www.cnnbrasil.com.br/blogs/elijonasmaia/politica/daniel-vorcaro-depoe-a-pf-sobre-brb-na-quinta-feira-15/"
+   },
+   {
+    "nome": "Bahia Econômica: Vorcaro depõe nesta quinta",
+    "url": "https://bahiaeconomica.com.br/wp/2026/10/12/daniel-vorcaro-depoe-a-pf-nesta-quinta-15-sobre-negociacao-entre-master-e-brb/"
+   },
+   {
+    "nome": "Times Brasil: PF adiou o depoimento a pedido da defesa",
+    "url": "https://timesbrasil.com.br/brasil/operacoes-da-pf/exclusivo-depoimento-de-vorcaro-a-pf-sera-somente-apos-as-eleicoes/"
+   },
+   {
+    "nome": "CNN Brasil: PF vai entregar a Fachin arquivos que citam ministros",
+    "url": "https://www.cnnbrasil.com.br/blogs/elijonasmaia/politica/pf-vai-entregar-a-fachin-arquivos-do-caso-master-que-citam-ministros/"
+   },
+   {
+    "nome": "SBT News: PF cita 6 ministros do STF",
+    "url": "https://sbtnews.sbt.com.br/colunas/coluna-do-tulio/pf-cita-6-ministros-do-stf-em-relatorio-sobre-vorcaro"
+   }
+  ],
+  "pergunta": "Como os bancos públicos deveriam ser fiscalizados?"
+ },
+ {
+  "slug": "tecnicos-tse-canal-janones-sem-fake-news",
+  "continua": "vaivem-tse-canal-janones",
+  "publicado": "2026-10-12T16:20",
+  "imagem": "img/janones-flavio-tecnicos-tse.jpg",
+  "alt": "André Janones, à esquerda, e Flávio Bolsonaro, à direita, ambos com expressão séria",
+  "credito": "Fotos: Bruno Spada/Câmara dos Deputados (Janones) e Joédson Alves/Agência Brasil (Flávio, 4/10/2026)",
+  "manchete": "Técnicos do TSE não acham no canal de Janones as *fake news* citadas por Flávio",
+  "editoria": "Eleições 2026 · TSE",
+  "fonte": "Agência Brasil · Metrópoles",
+  "data": "12.out.2026",
+  "titulo2": "Por que importa",
+  "destaque": "10 dias",
+  "legenda": "de mensagens checadas pelo TSE, de 2 a 11/10",
+  "linhas": [
+   [
+    "Mudou",
+    "Técnicos não acharam as falas citadas por Flávio, mas viram ação coordenada"
+   ],
+   [
+    "Em jogo",
+    "As falas apontadas são de setembro, fora da análise; parte dos posts foi apagada"
+   ],
+   [
+    "E agora",
+    "Plenário vai julgar; Lula, Janones e Alckmin têm 5 dias para se defender"
+   ]
+  ],
+  "texto": [
+   "A área técnica do TSE não encontrou, no canal de WhatsApp \"Exército do Lula\", as notícias falsas apontadas pela campanha de Flávio Bolsonaro (PL). A análise foi feita pela Assessoria Especial de Enfrentamento à Desinformação, a pedido do presidente do tribunal, Kassio Nunes Marques, e cobriu as mensagens publicadas de 2 a 11 de outubro. O canal foi criado pelo deputado André Janones e tem cerca de 3,3 milhões de seguidores.",
+   "A análise, porém, não encerra a questão. As afirmações citadas pela campanha de Flávio, sobre supostos cortes em benefícios sociais, mudanças em aposentadorias e temas religiosos, são de 10 a 28 de setembro, fora do período verificado. Parte das publicações originais de setembro foi apagada a partir de 7 de outubro. Por isso, segundo a CNN Brasil, os técnicos afirmam que não é possível aferir se o canal disparou notícias falsas.",
+   "O relatório encontrou outra coisa: sinais de atuação coordenada para inflar os conteúdos do canal, como convocações para impulsionar hashtags no X e pedidos para curtir e compartilhar vídeos, além de linguagem polarizadora. Segundo o Metrópoles, o canal passou de cerca de 55 mil seguidores em 5 de outubro para 3,3 milhões no dia 11, e mensagens de convocação chegaram a 344 mil encaminhamentos. Os técnicos apresentam esses pontos como risco, não como conclusão jurídica.",
+   "O caso segue para o plenário do TSE. O corregedor-geral da Justiça Eleitoral, Ricardo Villas Bôas Cueva, que liberou o canal no domingo (11), deu cinco dias para Lula, Janones e Alckmin apresentarem defesa e 72 horas para a campanha de Flávio detalhar as acusações. A campanha de Flávio pede a cassação do mandato de Janones e recorreu da decisão que liberou o canal, segundo a Agência Brasil."
+  ],
+  "links": [
+   {
+    "nome": "Agência Brasil: técnicos do TSE não encontram conteúdo falso",
+    "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/tecnicos-do-tse-nao-encontram-conteudo-falso-no-canal-exercito-do-lula"
+   },
+   {
+    "nome": "Metrópoles: área técnica não vê fake news no canal",
+    "url": "https://www.metropoles.com/colunas/manoela-alcantara/area-tecnica-do-tse-nao-ve-fake-news-em-canal-exercito-do-lula"
+   },
+   {
+    "nome": "CNN Brasil: técnicos dizem não poder aferir uso de fake news",
+    "url": "https://www.cnnbrasil.com.br/blogs/gustavo-uribe/eleicoes/tecnicos-do-tse-dizem-nao-poder-aferir-se-exercito-do-lula-usou-fake-news/"
+   },
+   {
+    "nome": "O Povo: área técnica vê riscos, mas não acha fake news",
+    "url": "https://www.opovo.com.br/noticias/politica/2026/10/12/area-tecnica-do-tse-ve-riscos-mas-nao-acha-fake-news-no-canal-exercito-do-lula.html"
+   }
+  ],
+  "pergunta": "Está no canal? Já recebeu pedido para compartilhar posts?",
+  "palavra": "Recebi"
+ },
+ {
+  "slug": "vaivem-tse-canal-janones",
+  "imagem": "img/vaivem-tse.jpg",
+  "alt": "Lula e André Janones de mãos dadas; ao lado, o ministro Kassio Nunes Marques",
+  "manchete": "*Derruba, devolve, investiga:* o vaivém do TSE sobre o canal pró-Lula de Janones",
+  "editoria": "Eleições 2026 · TSE",
+  "fonte": "Metrópoles · Ag. Brasil",
+  "data": "12.out.2026",
+  "titulo2": "Linha do tempo",
+  "destaque": "3h",
+  "legenda": "prazo dado à Meta para suspender um canal com mais de 3,3 mi de seguidores",
+  "linhas": [
+   [
+    "11/10",
+    "A pedido da campanha de Flávio, Kassio Nunes Marques dá 3h para a Meta suspender o canal."
+   ],
+   [
+    "11/10",
+    "Horas depois, o corregedor Villas Bôas Cueva libera o canal e leva o caso ao plenário."
+   ],
+   [
+    "12/10",
+    "Kassio manda a área técnica do TSE apurar se o canal divulgou informações falsas."
+   ],
+   [
+    "Depois",
+    "Segundo o Metrópoles, a área técnica não apontou notícia falsa, mas registrou ação coordenada."
+   ]
+  ],
+  "texto": [
+   "O canal de WhatsApp \"Exército do Lula\", criado pelo deputado André Janones e com mais de 3,3 milhões de seguidores, foi suspenso e liberado no mesmo dia, a duas semanas do segundo turno.",
+   "No domingo (11), o presidente do TSE, Kassio Nunes Marques, atendeu a um pedido da campanha de Flávio Bolsonaro (PL) e deu três horas para a Meta suspender o canal. Horas depois, o corregedor-geral da Justiça Eleitoral, Ricardo Villas Bôas Cueva, liberou o canal e levou o caso ao plenário.",
+   "Na segunda (12), Nunes Marques mandou a área técnica do tribunal apurar se o canal divulgou informações falsas. Segundo o Metrópoles, a Assessoria de Enfrentamento à Desinformação não identificou notícias falsas específicas, mas registrou táticas coordenadas de engajamento.",
+   "Janones nega ter divulgado notícias falsas e chama a suspensão de \"censura\". O plenário do TSE ainda vai julgar o caso."
+  ],
+  "links": [
+   {
+    "nome": "Metrópoles: Kassio atende pedido de Flávio",
+    "url": "https://www.metropoles.com/colunas/tacio-lorran/flavio-pede-e-nunes-marques-manda-tirar-do-ar-canal-de-janones-pro-lula"
+   },
+   {
+    "nome": "Metrópoles: corregedor libera o canal",
+    "url": "https://www.metropoles.com/colunas/manoela-alcantara/corregedor-do-tse-libera-canal-exercito-de-lula-e-leva-caso-ao-plenario"
+   },
+   {
+    "nome": "Metrópoles: área técnica não vê fake news",
+    "url": "https://www.metropoles.com/colunas/manoela-alcantara/area-tecnica-do-tse-nao-ve-fake-news-em-canal-exercito-do-lula"
+   },
+   {
+    "nome": "Agência Brasil: TSE manda suspender o canal",
+    "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-10/tse-atende-flavio-e-manda-suspender-canal-do-whatsapp-exercito-do-lula"
+   },
+   {
+    "nome": "Agência Brasil: técnicos do TSE vão analisar o canal",
+    "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/justica/audio/2026-10/nunes-marques-manda-tecnicos-do-tse-analisarem-canal-exercito-do-lula"
+   },
+   {
+    "nome": "Agência Brasil: Janones fala em censura",
+    "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-10/janones-denuncia-censura-em-decisao-do-tse-contra-exercito-do-lula"
+   }
+  ],
+  "pergunta": "Está entre os 3,3 milhões do canal? Viu ele cair e voltar?",
+  "palavra": "Voltou",
+  "publicado": "2026-10-12T15:32"
+ },
+ {
+  "slug": "pf-ibaneis-vorcaro-suica-master",
+  "publicado": "2026-10-12T14:15",
+  "imagem": "img/ibaneis-vorcaro-suica.jpg",
+  "alt": "Ibaneis Rocha e Daniel Vorcaro, lado a lado",
+  "manchete": "*Ibaneis e Vorcaro na Suíça:* aliado de Celina negociou BRB fora do país, diz PF",
+  "editoria": "Banco Master · DF",
+  "fonte": "Metrópoles",
+  "data": "12.out.2026",
+  "titulo2": "Por que importa",
+  "destaque": "417 mil",
+  "legenda": "anos de salário mínimo, com 13º, para cobrir o rombo do BRB",
+  "linhas": [
+   [
+    "Mudou",
+    "O rombo de R$ 8,8 bi supera a verba federal da saúde do DF em 2026: R$ 7,9 bi"
+   ],
+   [
+    "Em jogo",
+    "O DF pega até R$ 6,6 bi emprestado; sem concursos novos e com reajuste limitado"
+   ],
+   [
+    "E agora",
+    "Ibaneis nega ingerência; Celina, vice na época e candidata hoje, também nega"
+   ]
+  ],
+  "texto": [
+   "Um relatório da Polícia Federal enviado ao STF afirma que Ibaneis Rocha (MDB), então governador do Distrito Federal, participou de uma reunião em Zurique, na Suíça, com Daniel Vorcaro, então dono do Banco Master, e com Paulo Henrique Costa, então presidente do BRB, o banco público do DF. O encontro foi em 23 de janeiro de 2025, e uma quarta pessoa, identificada só como Leonardo, também estava lá. O documento teve o sigilo retirado na sexta-feira (9).",
+   "A conta chega ao morador do DF. O BRB é o banco público do Distrito Federal, e o governo distrital é o dono da maior parte dele. O banco diz precisar de R$ 8,8 bilhões para cobrir as perdas e se reforçar. Para ter uma ideia do tamanho: um trabalhador que ganha um salário mínimo (R$ 1.621 em 2026) levaria cerca de 417 mil anos, contando o 13º, para juntar esse valor. O rombo também é maior que toda a verba que o Fundo Constitucional do DF reserva para a saúde em 2026, de R$ 7,89 bilhões. Para cobrir parte das perdas, o GDF foi autorizado pela Câmara Legislativa, em junho, a tomar até R$ 6,6 bilhões emprestados do Fundo Garantidor de Créditos (FGC), com prazo de 15 anos, num acordo homologado pelo STF. Quem paga é o orçamento do DF; se o governo não pagar, o dinheiro sai dos repasses federais. Em troca, o DF ficou proibido de abrir concursos e de criar cargos que aumentem despesas, e teve os reajustes salariais limitados até recuperar a nota de crédito do Tesouro, hoje C. O secretário de Economia, Valdivino de Oliveira, diz que a meta é chegar à nota A até o fim de 2026, o que liberaria nomeações e reajustes.",
+   "Para a PF, a reunião foi o marco inicial da negociação para o BRB comprar o Master. Mensagens indicam que Ibaneis pediu o encontro três dias antes. Os investigadores dizem que ele atuou em quatro frentes (autorizou valores de aumento de capital, definiu a estratégia de expansão do banco, validou decisões operacionais e articulou com agentes privados) e classificam a situação como possível \"captura institucional\" do BRB.",
+   "Entre outubro de 2024 e fevereiro de 2025, o BRB comprou R$ 9,52 bilhões em carteiras de crédito do Master, segundo a PF. Em cerca de um ano, as operações entre os dois bancos chegaram a R$ 16,7 bilhões. As mensagens analisadas vieram dos celulares de Vorcaro e de Paulo Henrique, que estão presos.",
+   "A defesa de Ibaneis, feita pelo advogado Antônio Carlos de Almeida Castro, o Kakay, diz que ele \"não pressionou e tampouco teve qualquer ingerência\" nas operações, que o presidente do BRB tinha autonomia e que os contatos foram institucionais. Afirma ainda que Ibaneis não conversa diretamente com Vorcaro em nenhuma mensagem e que o nome dele aparece só quatro vezes no relatório. As conclusões da PF fazem parte da investigação e não são decisão judicial.",
+   "Ibaneis é aliado da atual governadora, Celina Leão (PP), que foi sua vice e assumiu o governo em março de 2026, quando ele deixou o cargo. Em julho, quando ele desistiu de disputar o Senado na chapa dela, Celina defendeu o trabalho dele no governo. Ela está no segundo turno contra Leandro Grass (PT), depois de ter 49,93% dos votos válidos no primeiro. Em mensagens de abril de 2025 encontradas pela PF no celular de Vorcaro e reveladas pela Folha de S.Paulo em setembro, o banqueiro diz que Celina \"não ficou de fora\" das negociações. Ela nega: afirma que nunca falou com Vorcaro, que era contra a compra e que não existe mensagem, reunião ou documento seu sobre o negócio. As reportagens sobre o relatório do encontro em Zurique não citam o nome dela."
+  ],
+  "links": [
+   {
+    "nome": "Metrópoles: PF aponta interferência direta de Ibaneis no BRB",
+    "url": "https://www.metropoles.com/colunas/manoela-alcantara/master-pf-aponta-interferencia-direta-de-ibaneis-na-conducao-do-brb"
+   },
+   {
+    "nome": "Jovem Pan: Ibaneis se reuniu com Vorcaro na Suíça, diz PF",
+    "url": "https://jovempan.com.br/politica/ibaneis-participou-de-decisoes-do-brb-e-se-reuniu-com-vorcaro-na-suica-diz-pf/"
+   },
+   {
+    "nome": "Jornal Opção: reunião na Suíça e os números do BRB",
+    "url": "https://www.jornalopcao.com.br/ultimas-noticias/banco-master-pf-revela-reuniao-de-ibaneis-com-vorcaro-na-suica-e-aponta-interferencia-no-brb-877771/"
+   },
+   {
+    "nome": "Poder360: Vorcaro cita Celina Leão",
+    "url": "https://www.poder360.com.br/poder-justica/vorcaro-cita-celina-leao-em-negociacao-com-o-brb-nao-ficou-de-fora/"
+   },
+   {
+    "nome": "Jornal de Brasília: Celina nega participação",
+    "url": "https://jornaldebrasilia.com.br/brasilia/celina-leao-nega-veementemente-participacao-em-negociacao-entre-brb-master/"
+   },
+   {
+    "nome": "Agência Brasil: 2º turno no DF",
+    "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/celina-leao-e-leandro-grass-disputam-2deg-turno-para-governador-do-df"
+   },
+   {
+    "nome": "Revista Oeste: Ibaneis desiste do Senado",
+    "url": "https://revistaoeste.com/politica/decisao-pessoal-diz-celina-leao-sobre-desistencia-de-ibaneis/"
+   },
+   {
+    "nome": "Agência Brasil: entenda o socorro de até R$ 6,5 bi ao BRB",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-05/entenda-operacao-de-ate-r-65-bilhoes-para-socorrer-brb"
+   },
+   {
+    "nome": "Agência Brasil: Câmara distrital aprova socorro ao BRB",
+    "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-06/camara-distrital-aprova-projeto-de-socorro-brb"
+   },
+   {
+    "nome": "Correio Braziliense: orçamento do DF para 2026",
+    "url": "https://blogs.correiobraziliense.com.br/cbpoder/conheca-o-orcamento-do-df-para-2026/"
+   },
+   {
+    "nome": "Direção Concursos: secretário fala de concursos e reajustes",
+    "url": "https://www.direcaoconcursos.com.br/noticias/secretario-df-concursos-reajustes-nao-congelados"
+   },
+   {
+    "nome": "Portal da Indústria: salário mínimo de 2026",
+    "url": "https://conexaotrabalho.portaldaindustria.com.br/noticias/detalhe/trabalhista/-geral/novo-salario-minimo-ja-esta-em-vigor/"
+   }
+  ],
+  "pergunta": "Acha justo a população do DF pagar pelo rombo do BRB?",
+  "palavra": "Não"
+ },
+ {
+  "slug": "gasolina-impostos-federais-zerados",
+  "publicado": "2026-10-12T14:10",
+  "imagem": "img/gasolina-impostos-zerados.jpg",
+  "alt": "Lula, de macacão laranja e capacete da Petrobras, mostra as mãos sujas de petróleo",
+  "manchete": "Governo *zera impostos federais* da gasolina por *30 dias*",
+  "editoria": "Economia · Bolso",
+  "fonte": "Agência Brasil",
+  "data": "12.out.2026",
+  "titulo2": "Por que importa",
+  "destaque": "R$ 0,89",
+  "legenda": "por litro de tributos federais zerados na gasolina",
+  "linhas": [
+   [
+    "Mudou",
+    "PIS/Cofins e Cide da gasolina foram a zero; o corte anterior era de R$ 0,63"
+   ],
+   [
+    "Em jogo",
+    "Custo de R$ 2,4 bi por mês, a ser coberto com receita extra do petróleo"
+   ],
+   [
+    "E agora",
+    "Vale por 30 dias e pode ser prorrogado; diesel importado ganha mais subsídio"
+   ]
+  ],
+  "texto": [
+   "O governo federal zerou os tributos federais sobre a gasolina por 30 dias. O decreto, anunciado na sexta-feira (9), leva a zero o PIS/Pasep, a Cofins e a Cide-Combustíveis e amplia o corte de R$ 0,63 para R$ 0,89 por litro. A medida passou a valer no mesmo dia em que venciam os cortes anteriores e pode ser revista ou prorrogada.",
+   "O pacote também mexe no etanol e no diesel. O desconto de tributos do etanol hidratado segue em R$ 0,19 por litro, e a subvenção aos produtores sobe de R$ 0,25 para R$ 0,43. O diesel importado ganha subsídio extra de R$ 1,40 por litro por 30 dias, somado aos R$ 2,12 que já valiam.",
+   "Só a gasolina custa R$ 2,4 bilhões por mês aos cofres públicos; com todas as medidas novas, a conta chega a cerca de R$ 5,2 bilhões em 30 dias. Segundo o Ministério do Planejamento, a renúncia será compensada com receita extraordinária do petróleo, e as medidas são temporárias, válidas só para 2026. Uma medida provisória abre crédito de R$ 7,52 bilhões para o Ministério de Minas e Energia.",
+   "O governo justifica o corte com a alta do petróleo desde o início da guerra no Oriente Médio. O ministro do Planejamento, Bruno Moretti, citou o barril do tipo Brent acima de US$ 100, contra cerca de US$ 70 antes do conflito, e margens de refino mais altas no mercado internacional. O anúncio saiu 16 dias antes do segundo turno."
+  ],
+  "links": [
+   {
+    "nome": "Agência Brasil: tributos da gasolina são zerados",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/tributos-da-gasolina-sao-zerados-e-subsidios-combustiveis-ampliados"
+   },
+   {
+    "nome": "Euronews (com AP): governo baixa preço dos combustíveis",
+    "url": "https://pt.euronews.com/2026/10/10/governo-de-lula-da-silva-baixa-preco-dos-combustiveis-antes-da-segunda-volta-das-eleicoes"
+   }
+  ],
+  "pergunta": "O preço caiu no posto onde você abastece?",
+  "palavra": "Caiu"
+ },
+ {
+  "slug": "senado-vota-fim-escala-6x1",
+  "publicado": "2026-10-12T14:05",
+  "manchete": "Senado vota o *fim da escala 6x1* na quarta e precisa de *49 votos*",
+  "editoria": "Congresso · Trabalho",
+  "fonte": "Gazeta do Povo",
+  "data": "12.out.2026",
+  "titulo2": "Por que importa",
+  "destaque": "40 h",
+  "legenda": "nova jornada semanal máxima prevista; hoje é de 44 horas",
+  "linhas": [
+   [
+    "Mudou",
+    "Alcolumbre pautou a PEC 221/2019 para quarta (14), em 1º turno"
+   ],
+   [
+    "Em jogo",
+    "Duas folgas por semana e jornada de 44h para 40h, sem corte de salário"
+   ],
+   [
+    "E agora",
+    "Se passar, falta o 2º turno; líderes podem votar os dois no mesmo dia"
+   ]
+  ],
+  "texto": [
+   "O Senado marcou para quarta-feira (14) a votação em primeiro turno da proposta de emenda à Constituição que acaba com a escala 6x1. O presidente da Casa, Davi Alcolumbre (União-AP), deixou a PEC na pauta de terça a quinta e anunciou a data em vídeo ao lado de Cleitinho (Republicanos), senador e governador eleito de Minas Gerais.",
+   "A PEC 221/2019 reduz a jornada máxima de 44 para 40 horas semanais, sem corte de salário, e garante dois dias de descanso remunerado por semana, de preferência um deles no domingo. A mudança é gradual: a jornada cai primeiro para 42 horas e, um ano depois, para 40. Categorias com regime próprio podem seguir lei específica ou acordo coletivo.",
+   "Para passar, o texto precisa de pelo menos 49 dos 81 senadores, em dois turnos. O relator, Omar Aziz (PSD-AM), rejeitou as 36 emendas apresentadas. Os líderes podem aprovar a quebra de prazo e votar os dois turnos no mesmo dia, e a líder do governo, Teresa Leitão (PT-PE), recolhe assinaturas para acelerar o calendário. Na Câmara, a PEC passou em maio por 472 a 22 no primeiro turno e 461 a 19 no segundo.",
+   "A votação cai na reta final do segundo turno. Lula, que tem a PEC entre as prioridades da campanha, disse no domingo (11), na Avenida Paulista, que empurrar a votação para depois de 25 de outubro seria enganar o eleitor. O senador Flávio Bolsonaro (PL) se opõe ao texto e defende uma alternativa em que a jornada é definida em acordo entre empregado e empregador. No início de outubro, senadores da oposição planejavam esvaziar as sessões de discussão, segundo o Correio Braziliense."
+  ],
+  "links": [
+   {
+    "nome": "Gazeta do Povo: Alcolumbre marca votação para quarta (14)",
+    "url": "https://www.gazetadopovo.com.br/economia/alcolumbre-marca-votacao-da-pec-do-fim-da-escala-6x1-para-proxima-quarta-14/"
+   },
+   {
+    "nome": "Forbes Brasil: o que muda com a PEC",
+    "url": "https://forbes.com.br/forbes-money/2026/10/fim-escala-6x1-votacao-senado-reducao-jornada/"
+   },
+   {
+    "nome": "Agência Brasil: ato na Paulista",
+    "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/ato-pela-reeleicao-de-lula-leva-milhares-a-avenida-paulista"
+   },
+   {
+    "nome": "Correio Braziliense: resistência da oposição",
+    "url": "https://correiobraziliense.com.br/politica/2026/10/7515580-senado-inicia-discussao-sobre-fim-da-escala-6x1-em-meio-a-resistencia-da-oposicao.html"
+   }
+  ],
+  "pergunta": "Você trabalha na escala 6x1? Quantas folgas tem por semana?",
+  "palavra": "Folga"
+ },
+ {
+  "slug": "tse-meta-48-horas-lula",
+  "imagem": "img/tse-meta-48h-lula.jpg",
+  "alt": "À esquerda, ícones do Instagram, Facebook e WhatsApp num celular; à direita, Lula gesticula durante entrevista",
+  "credito": "Fotos: Marcello Casal Jr/Agência Brasil (aplicativos) e Ricardo Stuckert/Lula Oficial, CC BY-SA 4.0 (Lula, entrevista à Band, 27/9/2026)",
+  "publicado": "2026-10-12T14:00",
+  "manchete": "TSE dá *48 horas* para a Meta explicar *restrições* a posts de Lula",
+  "editoria": "Eleições 2026 · Redes",
+  "fonte": "Agência Brasil",
+  "data": "12.out.2026",
+  "titulo2": "Por que importa",
+  "destaque": "255",
+  "legenda": "perfis falsos com IA atacaram Lula e Janja, diz o PT",
+  "linhas": [
+   [
+    "Mudou",
+    "TSE quer saber se a Meta limitou o alcance de Lula e investigou esses perfis"
+   ],
+   [
+    "Em jogo",
+    "PT suspeita de interferência; Meta cita falha técnica e diz tratar todos igual"
+   ],
+   [
+    "E agora",
+    "Após a Meta, campanha e PGE têm 24h cada; só então o TSE decide"
+   ]
+  ],
+  "texto": [
+   "A Justiça Eleitoral deu 48 horas para a Meta, dona do Facebook, do Instagram e do WhatsApp, explicar se restringiu o alcance de publicações da campanha de Lula (PT). A ordem é do ministro Marco Aurélio Bellizze, do TSE, e foi dada no sábado (10), a duas semanas do segundo turno.",
+   "O tribunal quer saber se a empresa limitou a distribuição de conteúdos do perfil de Lula, tirou posts das recomendações ou aplicou bloqueios geográficos, e se as regras de recomendação valem igualmente para Lula e para Flávio Bolsonaro (PL). A Meta também terá de explicar restrições a perfis da coligação desde 16 de agosto, a mudança nas métricas de vídeos em 7 de outubro e a desativação da conta de anúncios da campanha em 23 de setembro, além de guardar os registros de moderação e de anúncios.",
+   "A campanha lista cinco episódios, entre eles o bloqueio para impulsionar posts no Instagram entre sexta (9) e sábado (10). Também quer saber se a empresa investigou 255 perfis falsos que, segundo o PT, foram criados com inteligência artificial, somaram cerca de 58 milhões de visualizações e atacaram Lula e a primeira-dama, Janja. O coordenador da campanha, Camilo Santana, fala em possível interferência na disputa.",
+   "A Meta reconhece \"problemas técnicos\", mas chama as acusações de falsas. Diz que as falhas não atingiram só o Brasil nem contas específicas e que trata os candidatos com igualdade. Depois da resposta da empresa, a coligação de Lula e a Procuradoria-Geral Eleitoral têm 24 horas cada para se manifestar; só então o TSE analisa o pedido urgente da campanha. O PT diz que também vai levar o caso à ANPD, a autoridade nacional de proteção de dados."
+  ],
+  "links": [
+   {
+    "nome": "Agência Brasil: TSE manda Meta esclarecer restrições",
+    "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-10/tse-manda-meta-esclarecer-restricoes-postagens-da-campanha-de-lula"
+   },
+   {
+    "nome": "Agência Brasil: Meta alega problemas técnicos",
+    "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/meta-alega-problemas-tecnicos-para-menor-alcance-de-lula-nas-redes"
+   },
+   {
+    "nome": "Diário do Pará: o que o TSE quer saber",
+    "url": "https://diariodopara.com.br/eleicoes-2026/tse-da-48-horas-para-meta-explicar-restricoes-a-conteudos-da-campanha-de-lula-e-tratamento-dado-a-flavio/"
+   }
+  ],
+  "pergunta": "Seus posts sobre a eleição andam chegando a menos gente?",
+  "palavra": "Alcance"
+ }
+]
+</script>
+<script id="app">
+(function () {
+  /* O portal se republica quando uma pendência é aprovada. Para isso guarda o próprio
+     código (CSS e script) e remonta o documento inteiro a partir da lista de matérias. */
+  var SRC = document.currentScript ? document.currentScript.textContent : "";
+  var CSS = document.getElementById("css").textContent;
+  var LT = "<";
+  var HEAD = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' +
+    ':root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}' +
+    LT + '/style></head><body>';
+  var FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,700;1,400&display=swap";
+  var PORTAL_URL = "https://claude.ai/artifact/4PFrqVhu9xpiK7znCmuVYS";
+  var IG = "https://www.instagram.com/agencialucidez/";
+  var LOGO = 'luc<span class="i">ı</span>dez';
+  var FIELDS = ["slug", "publicado", "imagem", "alt", "credito", "manchete", "editoria", "fonte", "data", "titulo2", "destaque", "legenda", "linhas", "texto", "links", "pergunta", "palavra", "correcao", "continua"];
+
+  document.getElementById("root").innerHTML =
+    '<div class="wrap">' +
+    '<header class="mast">' +
+    '<a class="logo" href="#" aria-label="lucidez, página inicial">' + LOGO + '</a>' +
+    '<span class="mast-side"><a class="pend-link" id="pend-link" href="#pendencias" hidden>Pendências <b id="pend-n">0</b></a>' +
+    '<span class="tagline">Notícia com lucidez.</span></span>' +
+    '</header>' +
+    '<main id="app"></main>' +
+    '<section class="method" aria-labelledby="metodo-t"><h2 id="metodo-t">Como a Lucidez trabalha</h2><dl>' +
+    '<div><dt>Fonte em toda matéria</dt><dd>Cada texto diz de onde veio a informação. Assunto quente pede duas fontes.</dd></div>' +
+    '<div><dt>Palavras próprias</dt><dd>Resumimos e explicamos. Não copiamos matéria nem conteúdo fechado para assinantes.</dd></div>' +
+    '<div><dt>Boato não vira notícia</dt><dd>O que circula em grupos só entra depois de confirmado por veículo reconhecido.</dd></div>' +
+    '<div><dt>Errou, corrige em público</dt><dd>Correções ficam registradas na própria matéria, com a data.</dd></div>' +
+    '</dl></section>' +
+    '<footer class="foot"><span>Do Planalto aos estados.</span>' +
+    '<a href="' + IG + '" target="_blank" rel="noopener noreferrer">Siga @agencialucidez no Instagram</a></footer>' +
+    '</div>';
+
+  var app = document.getElementById("app");
+  var pendLink = document.getElementById("pend-link");
+  var pendN = document.getElementById("pend-n");
+  var filter = "";
+  var owner = false, db = null, pending = [], pendError = "", busy = false, cleaned = {};
+
+  /* matéria malformada é descartada em vez de derrubar a página inteira */
+  function normalize(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var m = {};
+    FIELDS.forEach(function (k) { if (raw[k] != null) m[k] = raw[k]; });
+    if (!/^[a-z0-9-]{1,80}$/.test(m.slug || "") || m.slug === "pendencias") return null;
+    if (typeof m.manchete !== "string" || !m.manchete) return null;
+    m.linhas = (Array.isArray(m.linhas) ? m.linhas : []).filter(function (r) { return Array.isArray(r) && r.length === 2; });
+    m.texto = (Array.isArray(m.texto) ? m.texto : []).filter(function (p) { return typeof p === "string"; });
+    m.links = (Array.isArray(m.links) ? m.links : []).filter(function (l) { return l && typeof l.url === "string" && typeof l.nome === "string"; });
+    return m;
+  }
+  function byDate(a, b) { return String(b.publicado).localeCompare(String(a.publicado)); }
+
+  var all = [];
+  try { all = JSON.parse(document.getElementById("materias").textContent); } catch (e) { all = []; }
+  all = (Array.isArray(all) ? all : []).map(normalize).filter(Boolean).sort(byDate);
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function grifo(s) { return esc(s).replace(/\*(.+?)\*/g, "<mark>$1</mark>"); }
+  function plain(s) { return String(s || "").replace(/\*/g, ""); }
+  function section(m) { return String(m.editoria || "").split("·")[0].trim(); }
+  function safeUrl(u) { return /^https:\/\/[a-z0-9.-]+\//i.test(u || "") ? u : ""; }
+  /* só imagens da própria pasta img/ do portal */
+  function safeImg(p) { return /^img\/[a-z0-9-]+\.(jpg|png|webp)$/.test(p || "") ? p : ""; }
+  function photo(m, cls) {
+    var src = safeImg(m.imagem);
+    if (!src) return "";
+    return '<img class="' + cls + '" src="' + src + '" alt="' + esc(m.alt || "") + '" width="1080" height="790" loading="lazy" decoding="async">';
+  }
+  function bySlug(slug) { return all.filter(function (x) { return x.slug === slug; })[0]; }
+
+  /* Desdobramentos: uma matéria nova aponta para a anterior com "continua".
+     A anterior continua no ar, ganha um aviso de atualização e a lista da história inteira. */
+  function prev(m) { return m && m.continua ? bySlug(m.continua) : null; }
+  function rootOf(m) { var seen = {}; while (m && prev(m) && !seen[m.slug]) { seen[m.slug] = 1; m = prev(m); } return m; }
+  function chapters(m) {
+    var r = rootOf(m);
+    return all.filter(function (x) { return rootOf(x) === r; })
+      .sort(function (a, b) { return String(a.publicado).localeCompare(String(b.publicado)); });
+  }
+  function when(m) {
+    var t = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(m.publicado || "");
+    return t ? t[3] + "/" + t[2] + ", " + t[4] + "h" + t[5] : esc(m.data);
+  }
+  function latestAfter(m) { var c = chapters(m); var last = c[c.length - 1]; return last && last !== m ? last : null; }
+  function updBox(m) {
+    var n = latestAfter(m);
+    if (!n) return "";
+    return '<div class="upd"><span class="k">Atualização · ' + when(n) + '</span>' +
+      '<a href="#' + esc(n.slug) + '">' + grifo(n.manchete) + ' →</a>' +
+      '<span class="meta">O texto abaixo é a publicação original e segue válido.</span></div>';
+  }
+  function kicker(m) {
+    var p = prev(m);
+    return p ? '<span class="kicker">Desdobramento de <a href="#' + esc(p.slug) + '">' + esc(plain(p.manchete)) + '</a></span>' : "";
+  }
+  function chain(m) {
+    var c = chapters(m);
+    if (c.length < 2) return "";
+    return '<section class="chain" aria-label="Esta história"><h2>Esta história, do início</h2><ol>' +
+      c.map(function (x, i) {
+        var t = (i === 0 ? "Original" : "Desdobramento") + (x === m ? " · você está aqui" : "");
+        return '<li><span class="when">' + when(x) + '</span>' +
+          (x === m ? '<span class="here">' + grifo(x.manchete) + '<small>' + t + '</small></span>'
+                   : '<span><a href="#' + esc(x.slug) + '">' + grifo(x.manchete) + '</a><small class="meta" style="display:block">' + t + '</small></span>') +
+          '</li>';
+      }).join("") + '</ol></section>';
+  }
+
+  function slab(m) {
+    var rows = m.linhas.map(function (r) {
+      return '<li><span class="k">' + esc(r[0]) + "</span><span>" + esc(r[1]) + "</span></li>";
+    }).join("");
+    return '<div class="slab">' +
+      '<span class="label">' + esc(m.titulo2 || "Por que importa") + "</span>" +
+      (m.destaque ? '<div class="fig"><b>' + esc(m.destaque) + "</b><span>" + esc(m.legenda) + "</span></div>" : "") +
+      (rows ? '<ol class="rows">' + rows + "</ol>" : "") +
+      '<span class="sig"><span class="logo sm" aria-label="lucidez">' + LOGO + '</span><span>@agencialucidez</span></span>' +
+      "</div>";
+  }
+  function meta(m) {
+    return '<span class="meta byline"><span class="logo sm" aria-label="lucidez">' + LOGO + '</span>' +
+      "<span>@agencialucidez · " + esc(m.data) + "</span></span>";
+  }
+  function dateOnly(m) { return '<span class="meta">' + esc(m.data) + "</span>"; }
+  function sources(m) {
+    var links = m.links.filter(function (l) { return safeUrl(l.url); });
+    var src = esc(m.fonte) + (links.length
+      ? ". Links: " + links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.nome) + "</a>"; }).join(" · ")
+      : "");
+    return '<div class="sources"><span>Com informações de: ' + src + "</span>" +
+      (m.credito ? "<span>" + esc(m.credito) + "</span>" : "") + "</div>";
+  }
+  /* corpo da matéria; h é "h1" na página da matéria e "h2" na prévia das pendências */
+  function storyInner(m, h) {
+    return photo(m, "photo") +
+      '<div><span class="label box">' + esc(m.editoria) + "</span></div>" +
+      "<" + h + ">" + grifo(m.manchete) + "</" + h + ">" + meta(m) +
+      (m.texto.length ? '<div class="body">' + m.texto.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" : "") +
+      slab(m) +
+      (m.correcao ? '<p class="meta"><strong>Correção:</strong> ' + esc(m.correcao) + "</p>" : "") +
+      (m.pergunta ? '<div class="ask"><p>' + esc(m.pergunta) + "</p>" +
+        (m.palavra ? '<span>Comente <span class="word">' + esc(m.palavra) + "</span> no nosso Instagram.</span>" : "") + "</div>" : "");
+  }
+
+  function home() {
+    document.title = "Lucidez Notícias";
+    var sections = [];
+    all.forEach(function (m) { var s = section(m); if (s && sections.indexOf(s) < 0) sections.push(s); });
+    var items = filter ? all.filter(function (m) { return section(m) === filter; }) : all;
+    var h = "";
+    if (sections.length > 1) {
+      h += '<div class="chips" role="group" aria-label="Editorias">' +
+        '<button class="chip" id="chip-todas" data-s="" aria-pressed="' + (!filter) + '">Todas</button>' +
+        sections.map(function (s, i) {
+          return '<button class="chip" id="chip-' + i + '" data-s="' + esc(s) + '" aria-pressed="' + (filter === s) + '">' + esc(s) + "</button>";
+        }).join("") + "</div>";
+    }
+    if (!items.length) {
+      h += '<p class="empty">Nenhuma matéria publicada ainda. As notícias do dia aparecem aqui, com fonte e contexto.</p>';
+    } else {
+      var m = items[0];
+      h += '<article class="lead">' +
+        (safeImg(m.imagem) ? '<a class="photo-link" href="#' + esc(m.slug) + '" aria-hidden="true" tabindex="-1">' + photo(m, "photo") + "</a>" : "") +
+        '<div><span class="label box">' + esc(m.editoria) + "</span></div>" + kicker(m) +
+        '<h1><a href="#' + esc(m.slug) + '">' + grifo(m.manchete) + "</a></h1>" +
+        meta(m) + slab(m) +
+        '<a class="more" href="#' + esc(m.slug) + '">Ler a matéria completa →</a>' +
+        "</article>";
+      if (items.length > 1) {
+        h += '<section class="list"><h2>Mais notícias</h2><ul>' +
+          items.slice(1).map(function (x) {
+            var n = latestAfter(x);
+            return '<li><div class="txt"><span class="label">' + (x.continua ? "Desdobramento · " : "") + esc(x.editoria) + "</span>" +
+              '<a href="#' + esc(x.slug) + '">' + grifo(x.manchete) + "</a>" +
+              (n ? '<span class="meta">Atualizada em ' + when(n) + ': <a href="#' + esc(n.slug) + '" style="font:inherit;text-decoration:underline">' + esc(plain(n.manchete)) + "</a></span>" : "") +
+              dateOnly(x) + "</div>" +
+              photo(x, "thumb") + "</li>";
+          }).join("") + "</ul></section>";
+      }
+    }
+    app.innerHTML = '<div class="stack">' + h + "</div>";
+  }
+
+  function story(m) {
+    document.title = plain(m.manchete) + " · Lucidez";
+    app.innerHTML = '<article class="story">' +
+      '<a class="back" href="#">← Todas as notícias</a>' +
+      updBox(m) + kicker(m) +
+      storyInner(m, "h1") + chain(m) +
+      '<div class="actions">' +
+      '<button class="btn" id="copiar" type="button">Copiar link da matéria</button>' +
+      '<a class="btn ghost" href="' + IG + '" target="_blank" rel="noopener noreferrer">Siga @agencialucidez</a>' +
+      (owner ? '<button class="btn ghost" id="tirar" type="button" data-act="down" data-id="' + esc(m.slug) + '" data-label="Tirar do ar">Tirar do ar</button>' : "") +
+      '<input id="linkbox" readonly hidden aria-label="Link da matéria">' +
+      '<span class="status" id="st-story" role="status"></span>' +
+      "</div>" + sources(m) + "</article>";
+    var btn = document.getElementById("copiar"), box = document.getElementById("linkbox");
+    btn.addEventListener("click", function () {
+      var url = PORTAL_URL + "#" + m.slug;
+      function fallback() { box.value = url; box.hidden = false; box.focus(); box.select(); }
+      try {
+        navigator.clipboard.writeText(url).then(function () {
+          btn.textContent = "Link copiado";
+          setTimeout(function () { btn.textContent = "Copiar link da matéria"; }, 2000);
+        }, fallback);
+      } catch (e) { fallback(); }
+    });
+  }
+
+  /* ---------- pendências (só para quem edita o portal) ---------- */
+
+  function same(a, b) {
+    function key(m) {
+      var o = {};
+      FIELDS.forEach(function (k) { if (k !== "publicado") o[k] = m[k] == null ? null : m[k]; });
+      return JSON.stringify(o);
+    }
+    return key(a) === key(b);
+  }
+  function warnings(m) {
+    var w = [];
+    if (!m.links.filter(function (l) { return safeUrl(l.url); }).length) w.push("Sem link de fonte.");
+    if (m.imagem && !safeImg(m.imagem)) w.push("A imagem não está na pasta do portal e não será exibida.");
+    if (safeImg(m.imagem) && !m.credito) w.push("Foto sem crédito.");
+    if (!m.texto.length) w.push("Sem texto corrido: a matéria sai só com a lâmina.");
+    return w;
+  }
+  function pendencias() {
+    document.title = "Pendências · Lucidez";
+    if (!owner) {
+      app.innerHTML = '<p class="empty">Esta área é só para a edição da Lucidez. <a href="#">Voltar ao portal</a></p>';
+      return;
+    }
+    var h = '<section class="pend"><a class="back" href="#">← Voltar ao portal</a><h1>Pendências</h1>' +
+      "<p>Leia cada texto antes de aprovar. <strong>Publicar</strong> coloca a matéria no ar na hora. <strong>Descartar</strong> apaga o rascunho.</p>";
+    if (pendError) h += '<p class="empty">' + esc(pendError) + "</p>";
+    else if (!pending.length) h += '<p class="empty">Nenhuma matéria aguardando aprovação.</p>';
+    pending.forEach(function (p) {
+      var id = esc(p.id), m = p.m;
+      h += '<article class="card story">';
+      if (!m) {
+        h += '<span class="label kind">Rascunho inválido</span><p class="meta">O rascunho "' + id + '" está com formato errado e não pode ser publicado.</p>';
+      } else {
+        var w = warnings(m);
+        h += '<span class="label kind">' + (bySlug(m.slug) ? "Atualização de matéria já publicada" : "Matéria nova") + "</span>" +
+          (w.length ? '<ul class="warn">' + w.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
+          storyInner(m, "h2") + sources(m);
+      }
+      h += '<div class="actions">' +
+        (m ? '<button class="btn" type="button" id="pub-' + id + '" data-act="pub" data-id="' + id + '">Publicar</button>' : "") +
+        '<button class="btn ghost" type="button" id="del-' + id + '" data-act="del" data-id="' + id + '" data-label="Descartar">Descartar</button>' +
+        '<span class="status" id="st-' + id + '" role="status"></span></div></article>';
+    });
+    app.innerHTML = h + "</section>";
+  }
+
+  function buildDoc(list) {
+    var json = JSON.stringify(list, null, 1).replace(/</g, "\\u003c");
+    return HEAD + "\n" +
+      "<title>Lucidez Notícias" + LT + "/title>\n" +
+      '<link rel="stylesheet" href="' + FONTS.replace(/&/g, "&amp;") + '">\n' +
+      '<style id="css">' + CSS + LT + "/style>\n" +
+      '<div id="root">' + LT + "/div>\n" +
+      LT + 'script type="application/json" id="materias">\n' + json + "\n" + LT + "/script>\n" +
+      LT + 'script id="app">' + SRC + LT + "/script>\n" +
+      LT + "/body>" + LT + "/html>";
+  }
+  function publishList(list, say) {
+    if (!SRC || !window.claude || !window.claude.use) { say("A publicação não está disponível nesta visualização."); return Promise.resolve(false); }
+    return window.claude.use("artifact").then(function (art) {
+      if (!art) { say("A publicação não está disponível nesta visualização."); return false; }
+      say("Publicando…");
+      return art.publish(buildDoc(list)).then(function () { say("Publicado. A página vai recarregar."); return true; });
+    }).catch(function (e) {
+      var c = e && e.code;
+      say(c === "conflict" ? "Outra versão do portal acabou de ser publicada. A página vai recarregar; aprove de novo."
+        : (c === "not_writer" || c === "not_granted" || c === "consent_required") ? "Esta visualização é só de leitura; não dá para publicar daqui."
+        : c === "rate_limited" ? "Muitas publicações seguidas. Espere um minuto e tente de novo."
+        : c === "too_large" ? "O portal ficou grande demais para publicar. Avise o Claude."
+        : "Não foi possível publicar. Tente de novo.");
+      return false;
+    });
+  }
+  function nowIso() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function sayTo(id) {
+    return function (t) { var el = document.getElementById(id); if (el) el.textContent = t; };
+  }
+  function dropDraft(id) {
+    if (!db) return Promise.resolve();
+    return db.doc("pendentes/" + id).delete().catch(function () {});
+  }
+  /* segundo clique confirma; sem ele o botão volta ao normal */
+  function armed(btn, text) {
+    if (btn.getAttribute("data-armed")) return true;
+    btn.setAttribute("data-armed", "1");
+    btn.textContent = text;
+    setTimeout(function () {
+      if (btn.isConnected && !busy) { btn.removeAttribute("data-armed"); btn.textContent = btn.getAttribute("data-label"); }
+    }, 4000);
+    return false;
+  }
+  function act(btn) {
+    var kind = btn.getAttribute("data-act"), id = btn.getAttribute("data-id");
+    if (busy || !owner) return;
+    if (kind === "pub") {
+      var p = pending.filter(function (x) { return x.id === id; })[0];
+      if (!p || !p.m) return;
+      var m = JSON.parse(JSON.stringify(p.m));
+      m.publicado = nowIso();
+      busy = true; btn.disabled = true;
+      publishList([m].concat(all.filter(function (x) { return x.slug !== m.slug; })), sayTo("st-" + id)).then(function (ok) {
+        if (ok) return dropDraft(id);
+        busy = false; btn.disabled = false;
+      });
+    } else if (kind === "del") {
+      if (!armed(btn, "Confirmar descarte")) return;
+      busy = true; btn.disabled = true;
+      dropDraft(id).then(function () { busy = false; route(); });
+    } else if (kind === "down") {
+      if (!armed(btn, "Confirmar: tirar do ar")) return;
+      busy = true; btn.disabled = true;
+      publishList(all.filter(function (x) { return x.slug !== id; }), sayTo("st-story")).then(function (ok) {
+        if (!ok) { busy = false; btn.disabled = false; }
+      });
+    }
+  }
+  function onPending(snap) {
+    pendError = "";
+    pending = snap.docs.map(function (d) {
+      var raw = JSON.parse(JSON.stringify(d.data() || {}));
+      if (!raw.slug) raw.slug = d.id;
+      return { id: d.id, m: normalize(raw) };
+    });
+    /* rascunho idêntico ao que já está no ar foi aprovado: sai da fila */
+    pending = pending.filter(function (p) {
+      var live = p.m && bySlug(p.m.slug);
+      if (live && same(live, p.m)) {
+        if (!cleaned[p.id]) { cleaned[p.id] = true; dropDraft(p.id); }
+        return false;
+      }
+      return true;
+    });
+    pendN.textContent = String(pending.length);
+    if (!busy && current() === "pendencias") pendencias();
+  }
+  function startOwner() {
+    owner = true;
+    pendLink.hidden = false;
+    window.claude.use("db").then(function (d) {
+      db = d;
+      if (!db) { pendError = "Não foi possível carregar as pendências nesta visualização."; route(); return; }
+      db.collection("pendentes").onSnapshot(onPending, function () {
+        pendError = "Não foi possível carregar as pendências. Recarregue a página.";
+        if (current() === "pendencias") pendencias();
+      });
+    });
+    route();
+  }
+
+  function current() {
+    var slug = (location.hash || "").replace(/^#/, "");
+    return /^[a-z0-9-]{1,80}$/.test(slug) ? slug : "";
+  }
+  function route() {
+    var slug = current();
+    if (slug === "pendencias") { pendencias(); window.scrollTo(0, 0); return; }
+    var m = slug && bySlug(slug);
+    if (m) { story(m); window.scrollTo(0, 0); } else { home(); }
+  }
+  app.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var c = e.target.closest(".chip");
+    if (c) { filter = c.getAttribute("data-s"); home(); return; }
+    var b = e.target.closest("[data-act]");
+    if (b) act(b);
+  });
+  window.addEventListener("hashchange", route);
+  route();
+
+  if (window.claude && window.claude.use) {
+    window.claude.use("user").then(function (u) {
+      return u ? u.canEdit() : false;
+    }).then(function (can) { if (can) startOwner(); }).catch(function () {});
+  }
+})();
+</script>
+
+</body>
+</html>
